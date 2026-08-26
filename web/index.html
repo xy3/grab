@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grab</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="title">grab</h1>
+    <a href="/auth/logout" class="signout">sign out</a>
+  </header>
+  <p class="tagline">Paste a YouTube link. Get an mp3 or an mp4 back.</p>
+
+  <form id="url-form" class="card">
+    <input id="url" type="text" inputmode="url" autocomplete="off"
+           placeholder="https://www.youtube.com/watch?v=..." required>
+    <button type="submit" class="primary">Fetch</button>
+  </form>
+  <p id="url-error" class="err" hidden></p>
+
+  <section id="info" class="card" hidden>
+    <div class="info-row">
+      <img id="info-thumb" alt="">
+      <div class="info-meta">
+        <div id="info-title" class="info-title"></div>
+        <div id="info-live" class="info-live" hidden></div>
+      </div>
+    </div>
+
+    <div class="trim-row">
+      <label class="trim-toggle">
+        <input type="checkbox" id="trim-on">
+        Trim to a portion (mm:ss)
+      </label>
+      <div id="trim-fields" class="trim-fields" hidden>
+        <input id="trim-start" type="text" placeholder="start 0:00" size="8">
+        <span>&ndash;</span>
+        <input id="trim-end" type="text" placeholder="end" size="8">
+      </div>
+    </div>
+    <p id="live-note" class="note" hidden>
+      Still live. Leave the range blank to capture the whole broadcast so far
+      (from the start — could be long). A specific clip only works if
+      YouTube isn't restricting this particular stream, so it's worth trying
+      but may fail; if it does, download without a range instead, or wait
+      until it ends.
+    </p>
+
+    <div class="actions">
+      <button id="btn-mp3" class="primary" type="button">Download MP3</button>
+      <button id="btn-mp4" class="primary" type="button">Download MP4</button>
+    </div>
+  </section>
+
+  <section id="jobs"></section>
+
+  <p class="footnote">
+    For your own use. Downloading someone else's video is on you.
+  </p>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
